@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+data/cache/
+data/downloads/
+data/output/
+data/summaries/
+data/transcripts/
