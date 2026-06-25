@@ -21,6 +21,7 @@
 - [x] Replace print() with Loguru
 
 ## Next Tasks
-- [ ] Implement real OllamaProvider HTTP integration
+- [x] Implement real OllamaProvider HTTP integration
+- [x] Add provider tests for Ollama request and connection behavior
 - [ ] Add provider tests for OpenAI fallback behavior
 - [ ] Add transcript fixture tests for generated note quality

@@ -18,12 +18,16 @@ from app.providers import OllamaProvider, OpenAIProvider, SimpleProvider
 from app.providers.base import BaseProvider
 
 
-def build_provider(name: str, model: str) -> BaseProvider:
+def build_provider(
+    name: str,
+    model: str | None,
+    ollama_base_url: str | None = None,
+) -> BaseProvider:
     """Create the configured provider."""
     if name == "openai":
-        return OpenAIProvider(model=model, api_key=os.getenv("OPENAI_API_KEY"))
+        return OpenAIProvider(model=model or "gpt-4o", api_key=os.getenv("OPENAI_API_KEY"))
     if name == "ollama":
-        return OllamaProvider(model=model)
+        return OllamaProvider(model=model, base_url=ollama_base_url)
     return SimpleProvider()
 
 
@@ -44,8 +48,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--model",
-        default="gpt-4o",
-        help="Provider model name. For Ollama, pass the local Ollama model.",
+        default=None,
+        help=(
+            "Provider model name. Defaults to gpt-4o for OpenAI and "
+            "OLLAMA_MODEL or llama3.1:8b for Ollama."
+        ),
+    )
+    parser.add_argument(
+        "--ollama-base-url",
+        default=None,
+        help="Ollama server URL. Defaults to OLLAMA_BASE_URL or http://localhost:11434.",
     )
     parser.add_argument("--downloads-dir", default=None)
     parser.add_argument("--transcripts-dir", default=None)
@@ -61,7 +73,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
-    provider = build_provider(args.provider, args.model)
+    provider = build_provider(args.provider, args.model, args.ollama_base_url)
     config = AppConfig.from_env(
         downloads_dir=args.downloads_dir,
         transcripts_dir=args.transcripts_dir,
@@ -79,3 +91,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

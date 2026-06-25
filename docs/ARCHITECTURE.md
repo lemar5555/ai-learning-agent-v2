@@ -42,7 +42,7 @@ Phase 1
 
 Phase 2
 
-⬜ Local models (Ollama full implementation)
+✅ Local models (Ollama)
 
 ✅ OpenAI provider
 
@@ -265,12 +265,11 @@ BaseProvider
 Responsibilities:
 
 - isolate provider-specific summarization logic
-- support SimpleProvider and OpenAIProvider
-- reserve OllamaProvider extension point
+- support SimpleProvider, OpenAIProvider, and OllamaProvider
 
 Status:
 
-Working, with Ollama stub only
+Working
 
 ---
 

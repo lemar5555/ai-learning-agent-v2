@@ -63,6 +63,23 @@ ai-learning-agent/
    transcripts and summaries, and copy the study notes into your
    Obsidian vault under a `Courses/` folder.
 
+   To use a local Ollama model:
+
+   ```sh
+   ollama pull llama3.1:8b
+
+   python -m app.main \
+       --input /path/to/audio.mp3 \
+       --provider ollama \
+       --model llama3.1:8b
+   ```
+
+   If your Ollama server is not running on the default URL, pass:
+
+   ```sh
+   --ollama-base-url http://localhost:11434
+   ```
+
    You can also use the compatibility wrapper:
 
    ```sh
